@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-forest: #102719;
+  --color-forest-soft: #163622;
+  --color-leaf: #285C32;
+  --color-gold: #F2C230;
+  --color-gold-hover: #E0B020;
+  --color-cream: #F6F3E9;
+  --color-cream-deep: #ECE7D8;
+  --color-ink: #182019;
+  --color-ink-muted: #4A574D;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: #102719;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F6F3E9;
+  color: #182019;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Textura orgânica extremamente sutil nas superfícies creme */
+.surface-editorial {
+  background-color: #F6F3E9;
+  background-image: radial-gradient(rgba(16, 39, 25, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Tipografia de display */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Botões táteis (Emil Kowalski: resposta imediata no press, sem transition: all) */
+.btn-tactile {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.btn-tactile:active {
+  transform: scale(0.97);
+}
+
+.btn-tactile:focus-visible,
+.link-focus:focus-visible {
+  outline: 2px solid #F2C230;
+  outline-offset: 3px;
+}
+
+/* Hover apenas em dispositivos com ponteiro preciso */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary-gold:hover {
+    background-color: #E0B020;
+  }
+
+  .btn-primary-forest:hover {
+    background-color: #1A3C26;
+  }
+
+  .btn-outline-light:hover {
+    background-color: rgba(246, 243, 233, 0.12);
+    border-color: rgba(246, 243, 233, 0.65);
+  }
+
+  .btn-outline-dark:hover {
+    background-color: #102719;
+    color: #F6F3E9;
+    border-color: #102719;
+  }
+
+  .editorial-row:hover .editorial-row-arrow {
+    transform: translateX(4px);
+    color: #285C32;
+  }
+
+  .gallery-figure:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Sombras tipográficas discretas para leitura sobre o vídeo sem escurecer tudo */
+.hero-text-shadow {
+  text-shadow:
+    0 2px 18px rgba(8, 18, 12, 0.62),
+    0 1px 4px rgba(8, 18, 12, 0.45);
+}
+
+/* Animação discreta da seta do indicador de scroll */
+@keyframes scrollCueFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.scroll-cue-arrow {
+  animation: scrollCueFloat 1.8s var(--ease-in-out) infinite;
+}
+
+/* Drawer mobile com curva iOS */
+.mobile-drawer {
+  transition:
+    transform 320ms var(--ease-drawer),
+    opacity 240ms var(--ease-out);
+}
+
+/* Respeito rigoroso a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-cue-arrow {
+    animation: none;
+  }
+
+  .btn-tactile,
+  .mobile-drawer,
+  .gallery-figure img {
+    transition-duration: 0.01ms !important;
+  }
+}
