@@ -16,12 +16,12 @@ export function App() {
     setHeaderSolid(hasExited);
   }, []);
 
-  // Recalcula ScrollTrigger uma única vez após carregamento das fontes web
+  // Recalcula ScrollTrigger uma única vez após fontes carregarem — apenas no topo (scrollY <= 2) e em desktop (> 768px)
   useEffect(() => {
     let active = true;
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        if (active) {
+        if (active && window.innerWidth > 768 && window.scrollY <= 2) {
           ScrollTrigger.refresh();
         }
       });
