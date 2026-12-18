@@ -75,48 +75,48 @@ export interface GalleryPhoto {
   height: number;
 }
 
-// Fotografias reais do estabelecimento em resolução nativa preservada
+// Fotografias do estabelecimento em alta resolução otimizadas para web
 export const STORE_GALLERY: GalleryPhoto[] = [
   {
     src: '/media/loja/fachada-dia.webp',
     alt: 'Fachada principal da Agroshopping na Rua Minas Gerais, 153 em Engenheiro Coelho',
     caption: 'Fachada na Rua Minas Gerais, 153',
-    width: 294,
-    height: 220,
+    width: 1200,
+    height: 900,
   },
   {
     src: '/media/loja/corredor-racoes.webp',
     alt: 'Corredor interno da Agroshopping com prateleiras de rações organizadas',
     caption: 'Corredor de rações e nutrição animal',
-    width: 228,
-    height: 163,
+    width: 1200,
+    height: 858,
   },
   {
     src: '/media/loja/acessorios-pet.webp',
     alt: 'Setor de acessórios pet com guias, coleiras, gaiolas e caixas de transporte',
     caption: 'Acessórios, guias e caixas de transporte',
-    width: 228,
-    height: 163,
+    width: 1200,
+    height: 857,
   },
   {
     src: '/media/loja/entrada-153.webp',
     alt: 'Entrada da Agroshopping número 153 com expositores de produtos',
     caption: 'Entrada principal no Jardim do Sol',
-    width: 294,
-    height: 220,
+    width: 1200,
+    height: 900,
   },
   {
     src: '/media/loja/interior-agro.webp',
-    alt: 'Interior amplo da Agroshopping com corredores de produtos agropecuários e pesca',
-    caption: 'Setor agropecuário e artigos para pesca',
-    width: 228,
-    height: 163,
+    alt: 'Interior amplo da Agroshopping com corredores de acessórios, brinquedos e nutrição pet',
+    caption: 'Ambiente amplo e organizado para você e seu pet',
+    width: 1200,
+    height: 800,
   },
   {
-    src: '/media/loja/fachada-noite.webp',
-    alt: 'Fachada iluminada da Agroshopping à noite em Engenheiro Coelho',
-    caption: 'Fachada iluminada ao entardecer',
-    width: 294,
-    height: 220,
+    src: '/media/loja/balcao-atendimento.webp',
+    alt: 'Balcão de atendimento e corredores de produtos da Agroshopping',
+    caption: 'Balcão de atendimento e variedade completa',
+    width: 1200,
+    height: 800,
   },
 ];

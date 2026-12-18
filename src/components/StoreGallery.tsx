@@ -24,12 +24,12 @@ export function StoreGallery() {
           </p>
         </div>
 
-        {/* Galeria compacta e proporcional às dimensões reais das fotografias (sem ampliar excessivamente) */}
-        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 justify-items-center gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Galeria editorial em alta resolução com moldura limpa */}
+        <div className="mt-12 grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {STORE_GALLERY.map((photo) => (
             <figure
               key={photo.src}
-              className="gallery-figure w-full max-w-[294px]"
+              className="gallery-figure w-full"
             >
               <div className="overflow-hidden border border-[#102719]/12 bg-[#ECE7D8] p-2">
                 <div className="aspect-[4/3] w-full overflow-hidden bg-[#102719]/5">
